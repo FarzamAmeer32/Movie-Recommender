@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090d" />
+    <meta name="description" content="Discover your next favorite film with curated, content-based movie recommendations." />
+    <title>Reelwise — Find your next favorite</title>
+    <link rel="preconnect" href="https://image.tmdb.org" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Reelwise home"><span class="brand-mark">R</span><span>REELWISE</span></a>
+      <nav aria-label="Main navigation"><a class="active" href="#discover">Discover</a><a href="#how-it-works">How it works</a></nav>
+      <div class="topbar-meta"><span class="live-dot"></span><span>YOUR NEXT WATCH</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="discover">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A better way to choose</p>
+          <h1>Find the film<br />that <em>feels right.</em></h1>
+          <p class="hero-description">Tell us one movie you love. We’ll find the stories, moods, and worlds you’ll want to get lost in next.</p>
+          <form class="search-form" id="search-form" autocomplete="off">
+            <label class="visually-hidden" for="movie-search">Search for a movie</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="movie-search" name="q" placeholder="Search a movie you love..." minlength="2" />
+            <button type="submit">Find my next film <span aria-hidden="true">→</span></button>
+            <div class="suggestions" id="suggestions" role="listbox" aria-label="Movie search results" hidden></div>
+          </form>
+          <p class="search-hint"><span>↳</span> Start with a title, we’ll take it from there.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="poster-glow"></div>
+          <div class="poster-stack" id="hero-posters">
+            <div class="poster-placeholder poster-back"></div><div class="poster-placeholder poster-front"></div>
+          </div>
+          <div class="floating-note"><span class="note-stars">★★★★★</span><span>Curated around your taste</span></div>
+          <div class="art-index"><span>01</span><i></i><span>DISCOVER</span></div>
+        </div>
+      </section>
+
+      <section class="results-section" id="recommendation-section" hidden>
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> Picked for you</p><h2>Because you loved <em id="source-title">that film</em></h2></div><button id="clear-results" class="text-button">Start over <span>↗</span></button></div>
+        <div id="recommendations" class="movie-grid"></div>
+      </section>
+
+      <section class="popular-section" id="popular-section">
+        <div class="section-heading compact"><div><p class="eyebrow"><span class="eyebrow-line"></span> A little inspiration</p><h2>Tonight’s <em>possibilities</em></h2></div><span class="section-caption">A rotating selection to get you started</span></div>
+        <div class="movie-grid popular-grid" id="popular-movies"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+      </section>
+
+      <section class="how-section" id="how-it-works"><div class="how-number">01 <i></i> 03</div><div><p class="eyebrow"><span class="eyebrow-line"></span> Good taste, decoded</p><h2>More than a genre.<br /><em>A feeling.</em></h2></div><p class="how-copy">Reelwise looks at the story, people, and themes behind a movie to surface thoughtful matches. No endless scrolling. Just films worth your evening.</p></section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">R</span><span>REELWISE</span></a><span>Made for the love of a good story.</span><span class="footer-credit">Movie data provided by <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a></span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+
