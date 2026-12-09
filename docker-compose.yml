@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    init: true
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      TMDB_API_KEY: ${TMDB_API_KEY:?Add TMDB_API_KEY to .env before starting Compose}
+      TMDB_BASE_URL: ${TMDB_BASE_URL:-https://api.themoviedb.org/3}
+      TMDB_IMAGE_BASE_URL: ${TMDB_IMAGE_BASE_URL:-https://image.tmdb.org/t/p}
+      MOVIE_CATALOG_PATH: data/movies.csv
+      CATALOG_PAGES: ${CATALOG_PAGES:-3}
+      DETAIL_LIMIT: ${DETAIL_LIMIT:-60}
+    volumes:
+      - movie-catalog:/app/data
+    restart: unless-stopped
+
+volumes:
+  movie-catalog:
